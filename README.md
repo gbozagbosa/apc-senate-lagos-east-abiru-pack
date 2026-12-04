@@ -1,2 +1,3 @@
-# apc-senate-lagos-east-abiru-pack
-SAMPLE ÓLAIYỌ public service announcement media pack, Lagos East (Senate). Not a real sponsorship.
+# Lagos East media pack (SAMPLE)
+
+Sample ÓLAIYỌ public service announcements for Lagos East, sponsored by Mukhail Adetokunbo Abiru, Candidate for Senate. Not a real sponsorship.

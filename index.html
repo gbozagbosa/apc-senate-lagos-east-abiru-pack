@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lagos East Media Pack, Mukhail Adetokunbo Abiru (SAMPLE)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work tool for volunteers posting from a phone
+   IDEA a posting desk: today's stack of posters, pick one, open it, copy the words, tick it off
+   PICTURE the poster wall itself, with the chosen poster opening over it (phone, tablet) or beside it (desktop)
+   COLOUR white ground, Nigerian green #008751 fields, ink #0f1a14, one red #d0021b for "do not"
+   TYPE Noto Sans 800 headings + Noto Sans text (Hausa, Yoruba and Igbo letters)
+   LAYOUT mobile first. Phone: slim app bar + menu, one sticky row of three pickers, 2-col wall, poster opens as a full sheet.
+          Tablet 700+: green header with the day strip, sticky language and look bar, 3-col wall, poster opens as a side drawer.
+          Desktop 1100+: same header, wall (3 cols) and the open poster side by side. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1510);--ink:light-dark(#0f1a14,#e8f1eb);--mute:light-dark(#53645a,#a3b6aa);--g:#008751;--g2:light-dark(#e6f4ec,#14301f);--g3:light-dark(#cfe8da,#1f4630);--line:light-dark(#dfe7e2,#24372b);--card:light-dark(#ffffff,#122019);--red:#d0021b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+button,select{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+[hidden]{display:none!important}
+
+/* ---------- Phone (base) ---------- */
+header{background:var(--g);color:#fff;padding-top:max(10px,env(safe-area-inset-top,0px));padding-bottom:10px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:19px;line-height:1.15;letter-spacing:-.01em;margin:0;font-weight:800}
+h1 small{display:block;font-size:12.5px;font-weight:600;opacity:.9;letter-spacing:0}
+.sub{display:none}
+.menu{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:12px;min-width:44px;min-height:44px;padding:0 12px;cursor:pointer;color:#fff;font-weight:700;font-size:14px}
+.menu svg{width:20px;height:20px}
+.menu .lbl{display:none}
+.days{display:none}
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding-top:8px;padding-bottom:8px}
+.picks{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:6px}
+.pick{position:relative}
+.pick select{appearance:none;-webkit-appearance:none;width:100%;min-height:44px;border:1px solid var(--g3);background:var(--g2);border-radius:12px;padding:16px 24px 2px 10px;font-size:15px;font-weight:700;cursor:pointer;text-overflow:ellipsis}
+.pick span{position:absolute;left:11px;top:4px;font-size:11.5px;color:var(--mute);font-weight:600;pointer-events:none}
+.pick::after{content:"";position:absolute;right:11px;top:50%;width:7px;height:7px;border-right:2px solid var(--g);border-bottom:2px solid var(--g);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.segs{display:none}
+.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);white-space:nowrap;margin-top:6px}
+.meter{flex:1;height:6px;border-radius:9px;background:var(--g3);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
+main{padding-top:12px;padding-bottom:40px}
+.daytitle{margin:0 0 10px;font-size:15px;color:var(--mute)}
+.daytitle b{color:var(--ink)}
+.wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{position:relative;border:2px solid transparent;border-radius:12px;padding:0;background:var(--card);cursor:pointer;overflow:hidden;text-align:left;box-shadow:0 1px 0 var(--line)}
+.tile[aria-current=true]{border-color:var(--g)}
+.thumb{display:block;width:100%;aspect-ratio:4/5;background-color:var(--g2);background-repeat:no-repeat}
+.cap{display:flex;align-items:center;gap:8px;padding:7px 9px}
+.num{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--g2);color:var(--g);font-weight:800;font-size:12.5px;display:grid;place-items:center}
+.who{font-weight:700;font-size:14px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.done .num{background:var(--g);color:#fff}
+.done .thumb{opacity:.55}
+.tick{position:absolute;top:8px;right:8px;background:var(--g);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 9px;display:none}
+.done .tick{display:block}
+.empty{grid-column:1/-1;padding:28px 18px;border:1px dashed var(--g3);border-radius:14px;background:var(--g2)}
+.empty h2{margin:0 0 6px;font-size:19px;line-height:1.25}
+.empty p{margin:0;color:var(--mute)}
+
+/* open poster: full sheet on phones */
+.scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:29}
+.panel{display:none;position:fixed;inset:0;z-index:30;background:var(--card);overflow:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom,0px)}
+.panel.on{display:block}
+.ph{position:sticky;top:0;z-index:2;background:var(--card);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.ph b{font-size:15px}
+.icon{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:44px;cursor:pointer;font-weight:700;font-size:18px}
+.sizes{display:flex;background:var(--g2);border-radius:12px;padding:3px;gap:2px;margin:10px 12px 0}
+.sizes button,.seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:7px 12px;min-height:40px;font-size:14.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.sizes button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--g);color:#fff}
+.shot{background:var(--g2);display:grid;place-items:center;padding:10px;margin-top:10px}
+.shot img,.shot video{max-width:100%;max-height:48vh;border-radius:8px;display:block;box-shadow:0 4px 18px rgba(0,0,0,.18);background:#000}
+.slides{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding-bottom:4px}
+.slides a{flex:0 0 72%;scroll-snap-align:center;position:relative}
+.slides img{width:100%;max-height:none}
+.slides span{position:absolute;top:6px;left:6px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px}
+.pb{padding:12px 14px 16px;display:grid;gap:12px}
+.head{font-size:18px;font-weight:800;line-height:1.25;margin:0}
+.quote{margin:0;font-size:14px;background:var(--g2);border-radius:10px;padding:8px 10px}
+.quote small{display:block;color:var(--mute);font-size:12.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.open{flex:1 1 60%;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--g);color:#fff;font-weight:700;text-decoration:none;padding:8px 14px;text-align:center}
+.mark{flex:1 1 30%;min-height:48px;border-radius:12px;border:2px solid var(--g);background:transparent;color:var(--g);font-weight:700;padding:8px 14px;cursor:pointer}
+.mark[aria-pressed=true]{background:var(--g2)}
+.words{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.wtabs{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.wtabs button{flex:1 0 auto;border:0;background:transparent;padding:10px;font-size:13.5px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;min-height:44px}
+.wtabs button[aria-selected=true]{border-bottom-color:var(--g);color:var(--g)}
+.wbody{position:relative}
+.wbody pre{margin:0;padding:10px 12px 58px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 "Noto Sans",system-ui,sans-serif;max-height:220px;overflow:auto}
+.copy{position:absolute;right:10px;bottom:10px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;padding:8px 18px;min-height:44px;cursor:pointer}
+.note{font-size:13px;color:var(--mute);margin:0}
+.nav{position:sticky;bottom:0;display:flex;gap:8px;background:var(--card);padding:8px 0 4px}
+.nav button{flex:1;min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:12px;font-weight:700;cursor:pointer}
+.nav button:disabled{opacity:.4}
+
+/* menu drawer (how to post, rules, about) */
+.drawer{display:none;position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:40;background:var(--card);overflow:auto;box-shadow:-8px 0 30px rgba(0,0,0,.25);padding:max(12px,env(safe-area-inset-top,0px)) 18px 24px}
+.drawer.on{display:block}
+.drawer h2{font-size:17px;margin:18px 0 6px}
+.drawer ol,.drawer ul{margin:0;padding-left:20px}
+.drawer li{margin:5px 0}
+.drawer .dont li::marker{color:var(--red)}
+.drawer p{margin:6px 0;color:var(--mute);font-size:14.5px}
+.dh{display:flex;justify-content:space-between;align-items:center}
+.dh b{font-size:18px}
+.drawer .scrim2{display:none}
+
+/* ---------- Tablet 700+ ---------- */
+@media(min-width:700px){
+ .pad{padding-left:max(4vw,20px);padding-right:max(4vw,20px)}
+ header{padding-top:16px;padding-bottom:14px}
+ h1{font-size:clamp(26px,3.6vw,36px);line-height:1.08;letter-spacing:-.02em}
+ h1 small{display:none}
+ .sub{display:block;margin:4px 0 0;font-size:15px;opacity:.92;max-width:60ch}
+ .hrow{align-items:flex-end}
+ .menu .lbl{display:inline}
+ .days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:14px}
+ .days::-webkit-scrollbar{display:none}
+ .day{flex:1 0 auto;min-width:78px;border-radius:12px;padding:6px 10px 7px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;text-align:left;cursor:pointer;line-height:1.2}
+ .day b{display:block;font-size:20px;font-weight:800}
+ .day span{font-size:12.5px;opacity:.9;white-space:nowrap}
+ .day[aria-pressed=true]{background:#fff;color:var(--g);border-color:#fff}
+ .day.soon:not([aria-pressed=true]){border-style:dashed}
+ .picks{display:none}
+ .phoneprog{display:none!important}
+ .segs{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
+ .seg{display:flex;background:var(--g2);border-radius:12px;padding:3px;gap:2px}
+ .seg button{flex:0 0 auto}
+ .prog{margin:0 0 0 auto;font-size:14px}
+ .meter{flex:0 0 120px;height:8px}
+ main{padding-top:18px}
+ .wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .scrim.on{display:block}
+ .panel{left:auto;width:min(460px,62vw);box-shadow:-8px 0 30px rgba(0,0,0,.25)}
+}
+
+/* ---------- Desktop 1100+ ---------- */
+@media(min-width:1100px){
+ .desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px;align-items:start}
+ .scrim,.scrim.on{display:none}
+ .panel{display:block;position:sticky;top:76px;inset:auto;width:auto;box-shadow:none;border:1px solid var(--line);border-radius:16px;overflow:hidden;z-index:1}
+ .ph{position:static}
+ #pBack{display:none}
+ .shot img,.shot video{max-height:44vh}
+ .slides a{flex-basis:46%}
+ .nav{position:static}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="pad"><div class="wrap">
+ <div class="hrow">
+  <div><h1>APC Media Pack, Lagos East, Day 1 to Day 7<small>Sponsored by Mukhail Adetokunbo Abiru</small><small style="display:inline-block;margin-top:4px;background:#c0392b;color:#fff;padding:1px 8px;border-radius:4px;font-size:.62em">SAMPLE · NOT A REAL SPONSORSHIP</small></h1>
+  <p class="sub"><b style="background:#c0392b;color:#fff;padding:2px 8px;border-radius:4px">SAMPLE · MOCK-UP · NOT A REAL SPONSORSHIP</b><br>Public service announcements for Lagos East, sponsored by Mukhail Adetokunbo Abiru, Candidate for Senate, Lagos East. Pick a poster, save the picture, copy the words. No login.</p></div>
+  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="drawer" aria-label="Menu: how to post and rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="lbl">How to post</span></button>
+ </div>
+ <div class="days" id="days" role="group" aria-label="Day"></div>
+</div></header>
+
+<div class="bar pad"><div class="wrap">
+ <div class="picks">
+  <label class="pick"><span>Day</span><select id="sDay"></select></label>
+  <label class="pick"><span>Language</span><select id="sLang"></select></label>
+  <label class="pick"><span>Look</span><select id="sLook"></select></label>
+ </div>
+ <div class="segs"><div class="seg" id="langs" role="group" aria-label="Language"></div><div class="seg" id="looks" role="group" aria-label="Look"></div><div class="prog" aria-live="polite"><span class="progT"></span><span class="meter"><i class="progM"></i></span></div></div>
+ <div class="prog phoneprog"><span class="progT"></span><span class="meter"><i class="progM"></i></span></div>
+</div></div>
+
+<main class="pad"><div class="wrap desk">
+ <section aria-label="Posters"><p class="daytitle" id="dayTitle"></p><div class="wall" id="wall"></div></section>
+ <div class="scrim" id="scrim"></div>
+ <aside class="panel" id="panel" role="dialog" aria-labelledby="pHead">
+  <div class="ph"><b id="pNum"></b><button class="icon" id="pBack" aria-label="Close">✕</button></div>
+  <div class="sizes" id="fmts" role="group" aria-label="Format"></div>
+  <div class="sizes" id="sizes" role="group" aria-label="Picture size" style="margin-top:6px"></div>
+  <div class="shot" id="shot"></div>
+  <p class="note" id="fmtNote" style="padding:6px 14px 0"></p>
+  <div class="pb">
+   <p class="head" id="pHead"></p>
+   <p class="quote" id="pQuote"></p>
+   <div class="row"><a class="open" id="pOpen" href="#" target="_blank" rel="noopener">Open picture to save</a><button class="mark" id="pMark" aria-pressed="false">Mark posted</button></div>
+   <div class="words"><div class="wtabs" id="wtabs" role="tablist"></div><div class="wbody"><pre id="wText"></pre><button class="copy" id="wCopy">Copy</button></div></div>
+   <p class="note" id="pNote"></p>
+   <div class="nav"><button id="pPrev">← Previous</button><button id="pNext">Next →</button></div>
+  </div>
+ </aside>
+</div></main>
+
+<div class="scrim" id="dscrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-label="How to post">
+ <div class="dh"><b>How to post</b><button class="icon" id="dClose" aria-label="Close">✕</button></div>
+ <ol>
+  <li>Pick a day, a language and a look.</li>
+  <li>Tap a poster. Choose <b>Main 4:5</b> for Facebook, Instagram and X, or <b>Status 9:16</b> for WhatsApp Status and TikTok.</li>
+  <li>Pick <b>Picture</b>, <b>Carousel</b> (6 slides) or <b>Reel</b> (15-second video with the theme tune). Tap the Open button, then save it to your phone.</li>
+  <li>Copy the <b>Caption</b> and paste it under the picture. Post the <b>First comment</b> as the first comment.</li>
+  <li>For WhatsApp groups, send the picture with the <b>WhatsApp</b> words.</li>
+  <li>Tap <b>Mark posted</b>. Your ticks stay on this phone.</li>
+ </ol>
+ <h2>Rules</h2>
+ <ul class="dont">
+  <li>Do not change the words on the picture.</li>
+  <li>Do not cut off the sponsor line or the AI-picture line.</li>
+  <li>Do not add facts, numbers or promises.</li>
+  <li>Any day can be posted at any time. Days still being built show what is coming.</li>
+  <li>Stop posting from 08:30 on Friday 15 January 2027 until the end of polling day, Saturday 16 January 2027 (Electoral Act 2026, section 100).</li>
+  <li>Paid boosts count toward the candidate's spending limit of ₦500 million (Electoral Act 2026, section 92).</li>
+ </ul>
+ <h2>About this pack</h2>
+ <p><b>This is a sample.</b> It shows what a candidate pack looks like. It is not a real sponsorship and must not be posted.</p>
+ <p>Each announcement is about a council in Lagos East (Epe, Ibeju-Lekki, Ikorodu, Kosofe, Shomolu and their development areas) or a Lagos State body. Facts come from the public body’s own notices; the source is printed on the poster.</p>
+ <p>No manifesto line is shown: no written manifesto from the candidate was found, and none is made up.</p>
+ <p>Pidgin, Hausa, Yoruba and Igbo words are machine drafts. Ask a native speaker to read them before you post.</p>
+</aside>
+
+<script>
+{
+const LANGS = [['en', 'English'], ['pcm', 'Pidgin'], ['ha', 'Hausa'], ['yo', 'Yoruba'], ['ig', 'Igbo']];
+const LOOKS = [['poster', 'Poster'], ['infographic', 'Infographic'], ['fullbleed', 'Full-bleed']];
+const SIZES = [['lead', 'Main 4:5'], ['status', 'Status 9:16']];
+const FMTS = [['pic', 'Picture'], ['car', 'Carousel'], ['reel', 'Reel']];
+const WORDS = [['caption', 'Caption'], ['first', 'First comment'], ['whatsapp', 'WhatsApp'], ['sms', 'SMS']];
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let D = null; const st = { d: 1, l: 'en', k: 'poster', i: 0, z: 'lead', w: 'caption', f: 'pic' };
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (_) { return {}; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} } };
+let posted = store.get('abiruPosted');
+const wide = () => matchMedia('(min-width:1100px)').matches;
+const day = () => D.days.find(d => d.day === st.d) || { items: [] };
+const pkey = it => st.d + ':' + it.slug;
+const dt = d => new Date(d.date + 'T12:00:00Z');
+const wd = d => dt(d).toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' });
+
+function readHash() { const m = /^#d(\d)-(\w+)-(\w+)(?:-(\d+))?$/.exec(location.hash); if (!m) return; st.d = +m[1]; if (LANGS.some(x => x[0] === m[2])) st.l = m[2]; if (LOOKS.some(x => x[0] === m[3])) st.k = m[3]; if (m[4]) st.i = +m[4] - 1; }
+function hash() { history.replaceState(null, '', `#d${st.d}-${st.l}-${st.k}-${st.i + 1}`); }
+function seg(el, list, cur, set) {
+  el.innerHTML = list.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === cur}">${esc(t)}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if (b) set(b.dataset.v); };
+}
+function opts(el, list, cur) { el.innerHTML = list.map(([v, t]) => `<option value="${v}" ${String(v) === String(cur) ? 'selected' : ''}>${esc(t)}</option>`).join(''); }
+function drawControls() {
+  $('#days').innerHTML = D.days.map(d => { const n = d.items.length;
+    return `<button class="day${n ? '' : ' soon'}" type="button" data-d="${d.day}" aria-pressed="${d.day === st.d}"><b>Day ${d.day}</b><span>${n ? n + ' posters' : 'coming'}</span></button>`; }).join('');
+  opts($('#sDay'), D.days.map(d => [d.day, `Day ${d.day}`]), st.d);
+  opts($('#sLang'), LANGS, st.l); opts($('#sLook'), LOOKS, st.k);
+  seg($('#langs'), LANGS, st.l, v => { st.l = v; all(); });
+  seg($('#looks'), LOOKS, st.k, v => { st.k = v; all(); });
+}
+function drawProg() { const it = day().items, n = it.filter(x => posted[pkey(x)]).length;
+  $$('.progT').forEach(e => e.textContent = it.length ? `${n} of ${it.length} posted` : '');
+  $$('.progM').forEach(e => e.style.width = it.length ? (100 * n / it.length) + '%' : '0');
+  $$('.prog').forEach(e => e.style.visibility = it.length ? '' : 'hidden'); }
+function drawWall() {
+  const d = day(), it = d.items;
+  $('#dayTitle').innerHTML = `<b>Day ${d.day}</b> · ${it.length ? it.length + ' posters. Post them through the day.' : 'being built'}`;
+  if (!it.length) { $('#wall').innerHTML = `<div class="empty"><h2>${esc(d.planned || 12)} posters are being built for this day.</h2><p>${d.lead ? 'It leads with: “' + esc(d.lead) + '” ' : ''}Check back soon. Every day can be posted at any time once it is ready.</p></div>`; return; }
+  $('#wall').innerHTML = it.map((x, i) => `<button type="button" class="tile${posted[pkey(x)] ? ' done' : ''}" data-i="${i}" aria-current="${i === st.i && wide()}" aria-label="${i + 1}. ${esc(x.body)}: ${esc(x.langs[st.l].headline)}">
+<span class="thumb" style="background-image:url(f/d${st.d}/s-${st.l}-${st.k}.jpg);background-size:100% ${it.length * 100}%;background-position:0 ${it.length > 1 ? 100 * i / (it.length - 1) : 0}%"></span><span class="tick">Posted</span>
+<span class="cap"><span class="num">${i + 1}</span><span class="who">${esc(x.body)}</span></span></button>`).join('');
+}
+function drawPanel() {
+  const it = day().items; $('#panel').style.visibility = it.length ? '' : 'hidden'; if (!it.length) { closePanel(); hash(); return; }
+  st.i = Math.max(0, Math.min(st.i, it.length - 1)); const x = it[st.i], w = x.langs[st.l];
+  const src = `f/d${st.d}/${x.slug}/${st.l}/${st.k}-${st.z}.jpg`;
+  $('#pNum').textContent = `${st.i + 1} of ${it.length} · ${x.body}`;
+  const base = `f/d${st.d}/${x.slug}/${st.l}/`;
+  seg($('#fmts'), FMTS, st.f, v => { st.f = v; drawPanel(); });
+  $('#sizes').hidden = st.f !== 'pic'; seg($('#sizes'), SIZES, st.z, v => { st.z = v; drawPanel(); });
+  if (st.f === 'pic') { $('#shot').innerHTML = `<img src="${src}" alt="${esc(w.headline)}">`; $('#pOpen').href = src; $('#pOpen').textContent = 'Open picture to save'; $('#fmtNote').textContent = ''; }
+  else if (st.f === 'car') { $('#shot').innerHTML = `<div class="slides">${[1,2,3,4,5,6].map(n => `<a href="${base}slide-${n}.jpg" target="_blank" rel="noopener"><img loading="lazy" src="${base}slide-${n}.jpg" alt="Slide ${n}"><span>${n}/6</span></a>`).join('')}</div>`;
+    $('#pOpen').href = base + 'carousel.pdf'; $('#pOpen').textContent = 'Open carousel PDF'; $('#fmtNote').textContent = 'Swipe the slides. Tap a slide to open and save it. Post all 6 in order. Carousels use the Poster look.'; }
+  else { $('#shot').innerHTML = `<video controls playsinline preload="metadata" src="${base}reel.mp4"></video>`; $('#pOpen').href = base + 'reel.mp4'; $('#pOpen').textContent = 'Open video to save'; $('#fmtNote').textContent = '15 seconds with the campaign theme tune. For Reels, TikTok, Shorts and WhatsApp Status. Reels use the Poster look.'; }
+  $('#pHead').textContent = w.headline;
+  $('#pQuote').innerHTML = w.quote ? `“${esc(w.quote)}”<small>${esc(w.cite)}</small>` : ''; $('#pQuote').hidden = !w.quote;
+  const on = !!posted[pkey(x)]; $('#pMark').setAttribute('aria-pressed', on); $('#pMark').textContent = on ? '✓ Posted' : 'Mark posted';
+  $('#wtabs').innerHTML = WORDS.map(([k, t]) => `<button type="button" role="tab" data-k="${k}" aria-selected="${k === st.w}">${t}</button>`).join('');
+  $('#wText').textContent = w[st.w]; $('#wCopy').textContent = 'Copy';
+  $('#pNote').textContent = st.l === 'en' ? 'Put the first comment under your post. Use Status 9:16 for WhatsApp Status.' : 'Machine draft. Ask a native speaker to read it before you post.';
+  $('#pPrev').disabled = st.i === 0; $('#pNext').disabled = st.i === it.length - 1;
+  hash();
+}
+function all() { drawControls(); drawWall(); drawProg(); drawPanel(); }
+let lastFocus = null;
+function lock(on) { document.body.style.overflow = on ? 'hidden' : ''; }
+function openPanel(i) { st.i = i; drawPanel(); drawWall(); if (!wide()) { lastFocus = document.activeElement; $('#panel').classList.add('on'); $('#scrim').classList.add('on'); $('#panel').scrollTop = 0; lock(true); $('#pBack').focus(); } }
+function closePanel() { if (!$('#panel').classList.contains('on')) return; $('#panel').classList.remove('on'); $('#scrim').classList.remove('on'); lock(false); const t = document.querySelector(`.tile[data-i="${st.i}"]`); (t || lastFocus || document.body).focus?.(); }
+function openMenu(on) { $('#drawer').classList.toggle('on', on); $('#dscrim').style.display = on ? 'block' : ''; $('#menuBtn').setAttribute('aria-expanded', on); lock(on); if (on) $('#dClose').focus(); else $('#menuBtn').focus(); }
+function pickDay(v) { st.d = +v; st.i = 0; all(); }
+
+$('#days').onclick = e => { const b = e.target.closest('.day'); if (b) pickDay(b.dataset.d); };
+$('#sDay').onchange = e => pickDay(e.target.value);
+$('#sLang').onchange = e => { st.l = e.target.value; all(); };
+$('#sLook').onchange = e => { st.k = e.target.value; all(); };
+$('#wall').onclick = e => { const b = e.target.closest('.tile'); if (b) openPanel(+b.dataset.i); };
+$('#wtabs').onclick = e => { const b = e.target.closest('button'); if (b) { st.w = b.dataset.k; drawPanel(); } };
+$('#wCopy').onclick = async () => { const t = $('#wText').textContent;
+  try { await navigator.clipboard.writeText(t); } catch (_) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (_) {} a.remove(); }
+  $('#wCopy').textContent = 'Copied'; setTimeout(() => $('#wCopy').textContent = 'Copy', 1500); };
+$('#pMark').onclick = () => { const x = day().items[st.i], k = pkey(x); if (posted[k]) delete posted[k]; else posted[k] = 1; store.set('abiruPosted', posted); drawPanel(); drawWall(); drawProg(); };
+$('#pPrev').onclick = () => { if (st.i > 0) openPanel(st.i - 1); };
+$('#pNext').onclick = () => { if (st.i < day().items.length - 1) openPanel(st.i + 1); };
+$('#pBack').onclick = closePanel; $('#scrim').onclick = closePanel;
+$('#menuBtn').onclick = () => openMenu(true); $('#dClose').onclick = () => openMenu(false); $('#dscrim').onclick = () => openMenu(false);
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if ($('#drawer').classList.contains('on')) openMenu(false); else closePanel(); });
+addEventListener('resize', () => { if (wide()) closePanel(); });
+
+readHash();
+fetch('data.json').then(r => r.json()).then(j => { D = j; if (!D.days.some(d => d.day === st.d)) st.d = 1; all(); })
+  .catch(() => { $('#wall').innerHTML = '<div class="empty"><h2>The pack could not load.</h2><p>Refresh the page.</p></div>'; });
+}
+</script>
+</body>
+</html>
