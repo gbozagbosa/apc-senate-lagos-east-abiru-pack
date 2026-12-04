@@ -153,6 +153,7 @@ main{padding-top:12px;padding-bottom:40px}
  .nav{position:static}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.count{margin:10px 0 0;font-size:15px;font-weight:700}.count b{font-size:20px}.count span{font-weight:400;opacity:.75;font-size:13px}
 </style>
 </head>
 <body>
@@ -162,6 +163,7 @@ main{padding-top:12px;padding-bottom:40px}
   <p class="sub"><b style="background:#c0392b;color:#fff;padding:2px 8px;border-radius:4px">SAMPLE · MOCK-UP · NOT A REAL SPONSORSHIP</b><br>Public service announcements for Lagos East, sponsored by Mukhail Adetokunbo Abiru, Candidate for Senate, Lagos East. Pick a poster, save the picture, copy the words. No login.</p></div>
   <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="drawer" aria-label="Menu: how to post and rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="lbl">How to post</span></button>
  </div>
+ <p class="count" id="count" aria-live="polite"></p>
  <div class="days" id="days" role="group" aria-label="Day"></div>
 </div></header>
 
@@ -314,7 +316,7 @@ document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (
 addEventListener('resize', () => { if (wide()) closePanel(); });
 
 readHash();
-fetch('data.json').then(r => r.json()).then(j => { D = j; if (!D.days.some(d => d.day === st.d)) st.d = 1; all(); })
+fetch('data.json').then(r => r.json()).then(j => { D = j; { const now = D.days.reduce((s,d)=>s+d.items.length,0), all_ = D.days.reduce((s,d)=>s+(d.planned||d.items.length),0); $('#count').innerHTML = `Announcements: <b>${now} / ${all_}</b> <span>(${now} ready now, ${all_} when the pack is complete)</span>`; } if (!D.days.some(d => d.day === st.d)) st.d = 1; all(); })
   .catch(() => { $('#wall').innerHTML = '<div class="empty"><h2>The pack could not load.</h2><p>Refresh the page.</p></div>'; });
 }
 </script>
